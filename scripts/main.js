@@ -23,13 +23,7 @@ function generateWallpaper() {
 }
 
 
-console.log("Generate:", generateButton);
-console.log("Download:", downloadButton);
-console.log("Pattern:", patternSelect);
-console.log("Color 1:", colorOne);
-console.log("Color 2:", colorTwo);
-console.log("Scale:", scale);
-console.log("Distortion:", distortion);
+
 generateButton.addEventListener("click", generateWallpaper);
 
 patternSelect.addEventListener("change", generateWallpaper);
