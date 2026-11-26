@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="uft-8">
+    <title>Infinite Wallpapers</title>
+<link  rel="stylesheet" src="style.css">
+<meta name="viewport" content="width=device-width, inital-scale=1.0">
+
+</head>
+<body>
+    <main>
+        <section id="workspace">
+<div id="wallpaperView">
+<canvas id="wallpaper"></canvas>
+
+</div>
+<div id="actions">
+    <button id="genButton">Generate</button>
+    <button id="download">Download as PNG</button>
+</div>
+</section>
+<aside id="controls">
+
+ <h2>Choose a Pattern</h2>
+            <select id="patternChoose">
+                <option value="waves">Waves</option>
+                <option value="grid">Geometric Grid</option>
+                <option value="circles">Circles</option>
+                <option value="spiral">Spiral</option>
+            </select>
+
+            <h2>Change Appearance</h2>
+
+            <label for="colorOne">Primary Color</label>
+            <input type="color" id="colorOne" value="#8b5cf6">
+
+            <label for="colorTwo">Secondary Color</label>
+            <input type="color" id="colorTwo" value="#06b6d4">
+
+            <label for="scale">Pattern Scale</label>
+            <input type="range" id="scale" min="5" max="100" value="30">
+
+            <label for="distortion">Distortion</label>
+            <input type="range" id="distortion" min="0" max="100" value="0">
+
+        </aside>
+
+</aside>
+    </main>
+
+    <script src="scripts/patterns.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>
