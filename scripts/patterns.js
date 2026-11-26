@@ -141,7 +141,55 @@ const distance =  Math.sqrt(dx*dx + dy * dy) + 1;
         }
     ctx.globalAlpha = 1;
     }
+
     else if (pattern === "mandelbrot") {
         const zoom = scale / 30;
-    }
+        const maxIterations = 100 + distortion * 5;
+        const image = ctx.createImageData(width,height);
+        const pixels = image.data;
+        for (let py = 0; py < height; py++) {
+            for (let px = 0; px < width; px++) {
+                const x0 = (px - width / 2) / (width/4) / zoom - 0.5;
+                const y0 = (py - height / 2) / (height /4) /zoom;
+                let x = 0;
+                let y = 0;
+                let iteration = 0;
+                
+                while (x*x + y * y <= 4 && iteration < maxIterations) {
+                    const xtemp = x*x - y* y + x0;
+                    y = 2 * x * y + y0;
+                    x = xtemp;
+                    iteration++;
+                }
+                const index = (py * width + px) * 4;
+const bg = [
+    parseInt(canvasColor.slice(1, 3), 16),
+    parseInt(canvasColor.slice(3, 5), 16),
+    parseInt(canvasColor.slice(5, 7), 16)
+];
+
+if (iteration === maxIterations) {
+    pixels[index] = bg[0];
+    pixels[index + 1] = bg[1];
+    pixels[index + 2] = bg[2];
+} else {
+    const t = iteration / maxIterations;
+
+    pixels[index] = 255 * (1 - t) * (parseInt(colorOne.slice(1, 3), 16) / 255)
+                  + 255 * t * (parseInt(colorTwo.slice(1, 3), 16) / 255);
+
+    pixels[index + 1] = (1 - t) * parseInt(colorOne.slice(3, 5), 16)
+                      + t * parseInt(colorTwo.slice(3, 5), 16);
+
+    pixels[index + 2] = (1 - t) * parseInt(colorOne.slice(5, 7), 16)
+                      + t * parseInt(colorTwo.slice(5, 7), 16);
+}
+
+                pixels[index + 3] = 255;
+            }
+        }
+        ctx.putImageData(image, 0, 0);
+    } 
+
+    else if (pattern ===)
 }  

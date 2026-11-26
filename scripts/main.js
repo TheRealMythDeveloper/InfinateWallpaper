@@ -42,3 +42,19 @@ downloadButton.addEventListener("click", () => {
 
 generateWallpaper();
  
+
+const randomButton = document.getElementById("randomButton");
+
+randomButton.addEventListener("click", () => {
+    const patterns = ["waves", "grid", "circles", "spiral", "marbling", "mandelbrot"];
+
+    patternSelect.value = patterns[Math.floor(Math.random() * patterns.length)];
+    colorOne.value = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+    colorTwo.value = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+    canvasColor.value = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+
+    scale.value = Math.floor(Math.random() * 90) + 10;
+    distortion.value = Math.floor(Math.random() * 100);
+
+    generateWallpaper();
+});
