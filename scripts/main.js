@@ -13,7 +13,7 @@ const downloadButton = document.getElementById("downloadButton");
 canvas.width = 1920;
 canvas.height = 1080;
 function generateWallpaper() {
-    drawPattern(ctx.canvas.width, canvas.height, {
+    drawPattern(ctx, canvas.width, canvas.height, {
         pattern: patternSelect.value,
         colorOne: colorOne.value,
         colorTwo: colorTwo.value,
@@ -28,10 +28,11 @@ colorTwo.addEventListener("input", generateWallpaper);
 scale.addEventListener("input", generateWallpaper);
 distortion.addEventListener("input", generateWallpaper);
 downloadButton.addEventListener("click", () => {
-    const link = downloadButton.createElement("a");
+    const link = document.createElement("a");
     link.download = "infininate-wallpaper.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
 });
 
 generateWallpaper();
+ 

@@ -1,7 +1,8 @@
 function drawPattern(ctx, width, height, settings) {
 const { pattern, colorOne, colorTwo, scale, distortion} = settings;
 ctx.clearRect(0,0,width,height);
-
+ctx.fillStyle = "#151520";
+ctx.fillRect(0, 0, width, height);
 const size = scale * 2;
 const warp = distortion/10;
  
@@ -42,7 +43,7 @@ else if (pattern === "grid") {
     }
 }
 else if (pattern === "circles") {
-    for (x=0; x < width; x+= size) {
+    for (let x = 0; x < width; x += size) {
         for (let y = 0; y < height; y += size) {
             const radius = size * 0.3;
             const offset = Math.sin(x/20 + y/20) * warp * 5;
