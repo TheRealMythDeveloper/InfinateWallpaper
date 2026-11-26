@@ -25,7 +25,7 @@ if (pattern === "waves") {
         ctx.stroke();
     }
 }
-else if (pattern === "grid") {
+else if (pattern === "grid") { 
     for (let x = 0; x< width; x += size) {
         for (let y = 0; y < height; y += size) {
             const offset = Math.sin(x/30 + y/30) * warp * 4;
@@ -81,4 +81,4 @@ else if (pattern === "circles") {
             ctx.stroke();
         }
     }
-}
+} 
