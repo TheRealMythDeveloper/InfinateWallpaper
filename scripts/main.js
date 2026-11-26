@@ -6,7 +6,7 @@ const colorOne = document.getElementById("colorOne");
 const colorTwo = document.getElementById("colorTwo");
 const scale = document.getElementById("scale");
 const distortion = document.getElementById("distortion");
-
+const canvasColor = document.getElementById("canvasColor");
 const generateButton = document.getElementById("genButton");
 const downloadButton = document.getElementById("download");
 
@@ -18,7 +18,8 @@ function generateWallpaper() {
         colorOne: colorOne.value,
         colorTwo: colorTwo.value,
         scale: Number(scale.value),
-    distortion: Number(distortion.value)
+    distortion: Number(distortion.value),
+    canvasColor: canvasColor.value,
     });
 }
 

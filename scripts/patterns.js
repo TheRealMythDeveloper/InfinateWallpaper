@@ -1,7 +1,7 @@
 function drawPattern(ctx, width, height, settings) {
-const { pattern, colorOne, colorTwo, scale, distortion} = settings;
+const { pattern, colorOne, colorTwo, scale, distortion, canvasColor } = settings;
 ctx.clearRect(0,0,width,height);
-ctx.fillStyle = "#151520";
+ctx.fillStyle = canvasColor;
 ctx.fillRect(0, 0, width, height);
 const size = scale * 2;
 const warp = distortion/10;
@@ -33,7 +33,7 @@ else if (pattern === "grid") {
             ctx.strokeStyle = colorOne;
             ctx.lineWidth = 2; 
             ctx.strokeRect(
-                x+offset,
+                x+offset, 
                 y + offset,
                 size * 0.8,
                 size * 0.8
@@ -84,37 +84,37 @@ else if (pattern === "circles") {
     }
 
     else if (pattern === "marbling") {
-        ctx.fillStyle = "#eee5d8";
+ctx.fillStyle = canvasColor;
         ctx.fillRect(0,0, width, height);
 
       
-        const spacing = Math.max(2, scale * 0.13);
-        const strength = 0.8 + distortion * 35;
+        const spacing = Math.max(0.8, scale * 0.035);
+        const strength = 0.8 + distortion * 0.035;
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         
-        for (let startY = -height; startY < height * 2; startY += spacing) {
-            let x = -20;
-            let y = startY;
+        for (let startY = 0; startY < height; startY += spacing) {
+    let x = -20;
+    let y = startY;
             ctx.beginPath();
             ctx.moveTo(x,y);
 
-            for ( let step = 0; step<1100; step++) {
+            for ( let step = 0; step< width/2; step++) {
 
                 const waveOne = Math.sin(x / 110 + y/90)
                 const waveTwo = Math.sin(x / 65 + y/ 130)
                 const waveThree = Math.sin(x / 180 + y/ 55)
 
 
-                let vx = 1 + waveOne * strength;
-                let vy = (waveTwo + waveThree) * strength;
+                let vx = 1.5
+let vy = (waveTwo + waveThree) * strength * 0.45;
 
                 const centerX = width * 0.5;
                 const centerY = height * 0.5;
 
                 const dx = x - centerX;
                 const dy = y - centerY;
-const distance =  Math.sqrt(dx*dx + dy * dy);
+const distance =  Math.sqrt(dx*dx + dy * dy) + 1;
 
                     vx -= (dy / distance) * 0.65;
 
@@ -126,9 +126,9 @@ const distance =  Math.sqrt(dx*dx + dy * dy);
 
                 ctx.lineTo(x,y);
 
-                if (x > width + 30 || y< -height || y > height * 2) {
-                    break;
-                }
+                if (x > width + 30) {
+    break;
+}
 
             }
 
@@ -136,9 +136,12 @@ const distance =  Math.sqrt(dx*dx + dy * dy);
 
             ctx.strokeStyle = band % 2 === 0 ? colorOne : colorTwo;
             ctx.globalAlpha = 0.75; 
-            ctx.lineWidth = Math.max(1, spacing * 0.35);
+            ctx.lineWidth = Math.max(1.5, spacing * 1.8);
             ctx.stroke();
         }
     ctx.globalAlpha = 1;
     }
-} 
+    else if (pattern === "mandelbrot") {
+        const zoom = scale / 30;
+    }
+}  
