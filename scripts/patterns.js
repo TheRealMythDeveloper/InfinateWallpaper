@@ -147,6 +147,11 @@ const distance =  Math.sqrt(dx*dx + dy * dy) + 1;
         const maxIterations = 100 + distortion * 5;
         const image = ctx.createImageData(width,height);
         const pixels = image.data;
+        const bg = [
+    parseInt(canvasColor.slice(1, 3), 16),
+    parseInt(canvasColor.slice(3, 5), 16),
+    parseInt(canvasColor.slice(5, 7), 16)
+];
         for (let py = 0; py < height; py++) {
             for (let px = 0; px < width; px++) {
                 const x0 = (px - width / 2) / (width/4) / zoom - 0.5;
@@ -162,11 +167,7 @@ const distance =  Math.sqrt(dx*dx + dy * dy) + 1;
                     iteration++;
                 }
                 const index = (py * width + px) * 4;
-const bg = [
-    parseInt(canvasColor.slice(1, 3), 16),
-    parseInt(canvasColor.slice(3, 5), 16),
-    parseInt(canvasColor.slice(5, 7), 16)
-];
+
 
 if (iteration === maxIterations) {
     pixels[index] = bg[0];
@@ -187,9 +188,99 @@ if (iteration === maxIterations) {
 
                 pixels[index + 3] = 255;
             }
+            
         }
         ctx.putImageData(image, 0, 0);
     } 
 
-    else if (pattern ===)
+    else if (pattern === "topographic") {
+        const spacing = Math.max(5, scale * 1.5);
+        const strength = 1+ distortion * 0.08; 
+        for (let level = 0; level < 35; level++) {
+            ctx.beginPath();
+            for (let x = 0; x <= width; x += 3) {
+                for (let y = 0; y <= height; y += 3) {
+
+                const wave =
+             Math.sin(x / spacing) +
+             Math.cos(y / spacing) +
+            Math.sin((x + y) / (spacing * 0.7));
+
+        const value = wave * strength;
+
+            if (Math.abs(value - (level - 17) / 5) < 0.08) {
+                    ctx.rect(x,y,2,2);
+
+                } 
+            }
+            }
+            ctx.strokeStyle = level % 2 === 0 ? colorOne : colorTwo;
+        ctx.globalAlpha = 0.8;
+        ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+    }
+    else if (pattern === "voronoi") {
+        const cellSize = Math.max(15, scale * 3);
+        const points = [];
+        for (let x = 0; x < width; x += cellSize) {
+            for (let y = 0; y < height; y += cellSize) {
+                points.push({ x: x+(Math.random() - 0.5) *cellSize,
+                    y: y + (Math.random() -0.5) * cellSize
+                 }
+            );
+            }
+        }
+        const image = ctx.createImageData(width, height);
+        const pixels = image.data;
+
+        const c1 = [
+            parseInt(colorOne.slice(1,3),16),
+            parseInt(colorOne.slice(3,5), 16),
+            parseInt(colorOne.slice(5,7),16)
+        ];
+         const c2 = [
+        parseInt(colorTwo.slice(1, 3), 16),
+        parseInt(colorTwo.slice(3, 5), 16),
+        parseInt(colorTwo.slice(5, 7), 16)
+    ];
+    for (let y = 0;  y < height; y++) {
+        for (let x=0; x < width; x++) {
+            let closest = Infinity;
+            let secondClosest = Infinity;
+            let closestIndex = 0;
+
+            for (let i = 0; i < points.length; i++) {
+                const dx = x - points[i].x;
+                const dy = y -points[i].y;
+                const distance = dx * dx + dy*dy;
+                if (distance < closest) {
+                    secondClosest = closest;
+                    closest = distance;
+                    closestIndex = i;
+
+                } else if (distance < secondClosest) {
+                    secondClosest = distance;
+                }
+            }
+            const index =  (y* width + x) *4;
+            const mix = (Math.sin(closestIndex * 12.9898) + 1) /2;
+
+            pixels[index] = c1[0] * ( 1 -mix) + c2[0] * mix;
+            pixels[index + 1] = c1[1] * (1-mix) + c2[1] * mix;
+            pixels[index + 2] = c1[2] * (1-mix) + c2[2] * mix;
+if (Math.sqrt(secondClosest) - Math.sqrt(closest)< distortion * 0.15) {
+    pixels[index] *= 0.35;
+    pixels[index +1] *= 0.35;
+    pixels[index +2] *= 0.35;
+
+}
+pixels[index +3] = 255; 
+        }
+    }
+    ctx.putImageData(image,0,0);
+
+    }
+    
 }  
+ 
