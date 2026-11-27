@@ -274,13 +274,13 @@ if (Math.sqrt(secondClosest) - Math.sqrt(closest)< distortion * 0.15) {
     pixels[index +1] *= 0.35;
     pixels[index +2] *= 0.35;
 
-}
+} 
 pixels[index +3] = 255; 
         }
-    }
+    } 
     ctx.putImageData(image,0,0);
 
     }
     
-}  
+}    
  
